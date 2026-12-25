@@ -6,7 +6,9 @@
 - 데이터베이스: MSSQL
 - 전체 설계 패턴: MVC
 - 프런트엔드와 백엔드는 FastAPI로 연동한다.
-- 백엔드와 데이터베이스는 MyBatis를 사용하는 방향이다. Python에서의 구체적인 연동 방식은 `[TBD: 확인 필요]`이며, 결정 전까지 구현 세부사항을 가정하지 않는다.
+- 백엔드와 데이터베이스(MSSQL) 연동은 SQL 직접 관리를 지향한다. MyBatis는 Java 전용으로 Python 공식 라이브러리가 없으므로, 데이터 접근 라이브러리는 `[TBD: 아래 옵션 중 선택]`이며 결정 전까지 구현 세부사항을 가정하지 않는다.
+  - 옵션 A (SQL 직접 관리형): `.sql` 파일 분리(예: `aiosql`) 또는 `SQLAlchemy Core(text)` + `pyodbc`/`pymssql`
+  - 옵션 B (ORM형): `SQLAlchemy 2.0`
 
 ## 디자인 패턴
 - 기본 패턴: MVC.
