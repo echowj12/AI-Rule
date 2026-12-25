@@ -10,14 +10,16 @@
 - 프런트엔드: React
 - 백엔드: Python, FastAPI
 - 데이터베이스: MSSQL
-- 패턴/연동: MVC, React ↔ FastAPI, FastAPI ↔ DB는 MyBatis 사용 방향
-- MyBatis와 Python 조합의 구체적 런타임·연동 방식은 `[TBD: 확인 필요]`.
+- 패턴/연동: MVC, React ↔ FastAPI, FastAPI ↔ MSSQL (하이브리드: SQLAlchemy 2.0 + pyodbc)
+- 단순 CRUD·트랜잭션·커넥션 풀은 SQLAlchemy, 복잡 조회·통계·배치는 `queries/*.sql` 분리 후 `text()` 바인딩 실행, 스키마 변경은 Alembic 관리.
 
 ## 디렉터리 안내
 - `docs/architecture.md`: 아키텍처, 패턴, 계층, 네이밍 규칙
 - `docs/methodology.md`: 작업 순서, Git 규칙, 완료 기준
 - `templates/`: 고객·팀 합의용 산출물 양식
 - `.agents/skills/create-feature/SKILL.md`: 새 기능 구현 절차
+- `queries/`(예정): 복잡 조회·통계·배치용 `*.sql` 네이티브 SQL
+- `alembic/`(예정): 스키마·인덱스 마이그레이션
 - `[TBD: 애플리케이션 소스 디렉터리 구조]`
 
 ## 작업 유형별 참고
