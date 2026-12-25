@@ -6,9 +6,10 @@
 - 데이터베이스: MSSQL
 - 전체 설계 패턴: MVC
 - 프런트엔드와 백엔드는 FastAPI로 연동한다.
-- 백엔드와 데이터베이스(MSSQL) 연동은 SQL 직접 관리를 지향한다. MyBatis는 Java 전용으로 Python 공식 라이브러리가 없으므로, 데이터 접근 라이브러리는 `[TBD: 아래 옵션 중 선택]`이며 결정 전까지 구현 세부사항을 가정하지 않는다.
-  - 옵션 A (SQL 직접 관리형): `.sql` 파일 분리(예: `aiosql`) 또는 `SQLAlchemy Core(text)` + `pyodbc`/`pymssql`
-  - 옵션 B (ORM형): `SQLAlchemy 2.0`
+- 백엔드와 데이터베이스(MSSQL) 연동은 하이브리드 방식을 사용한다. 드라이버는 `SQLAlchemy 2.0` + `pyodbc`(MS ODBC Driver 18 for SQL Server) 하나로 통일한다.
+  - 단순 CRUD·트랜잭션·커넥션 풀: `SQLAlchemy 2.0` 모델·세션
+  - 복잡 조회·통계·대용량 배치·리포트: `queries/*.sql`에 네이티브 SQL로 분리 작성 후 `text()`와 바인드 파라미터(`:param`)로 실행 (문자열 조합으로 SQL 생성 금지)
+  - 스키마·인덱스 변경 이력: `Alembic` 마이그레이션
 
 ## 디자인 패턴
 - 기본 패턴: MVC.
@@ -19,7 +20,8 @@
 - 프런트엔드 레이어와 백엔드 레이어의 책임: `[TBD: 정의]`
 - FastAPI 라우터, 비즈니스 로직, 데이터 접근 계층의 경계: `[TBD: 정의]`
 - 계층 간 호출·데이터 전달 규칙: `[TBD: 정의]`
-- MSSQL 스키마/쿼리 소유 위치와 트랜잭션 규칙: `[TBD: 정의]`
+- MSSQL 스키마/쿼리 소유 위치: 스키마·인덱스 변경은 `Alembic`(`alembic/`), 단순 CRUD·트랜잭션은 `SQLAlchemy 2.0` 모델·세션, 복잡 조회·통계·대용량 배치·리포트는 `queries/*.sql`(`text()` + `:param` 바인딩)이 소유한다.
+- 트랜잭션 세부 규칙(격리 수준, 롤백 단위 등): `[TBD: 정의]`
 
 ## 네이밍 컨벤션
 - Python 모듈·함수·클래스·상수: `[TBD: 정의]`
