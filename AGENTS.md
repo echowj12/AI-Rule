@@ -18,9 +18,10 @@
 - `docs/methodology.md`: 작업 순서, Git 규칙, 완료 기준
 - `templates/`: 고객·팀 합의용 산출물 양식
 - `.agents/skills/create-feature/SKILL.md`: 새 기능 구현 절차
+- `backend/`: FastAPI 백엔드 소스 (Python 3.12+)
+- `frontend/`: React + Vite 프런트엔드 소스
 - `queries/`(예정): 복잡 조회·통계·배치용 `*.sql` 네이티브 SQL
 - `alembic/`(예정): 스키마·인덱스 마이그레이션
-- `[TBD: 애플리케이션 소스 디렉터리 구조]`
 
 ## 작업 유형별 참고
 - 새 기능: `.agents/skills/create-feature/SKILL.md`를 따른다.
@@ -35,7 +36,7 @@
 - 확인되지 않은 명령을 실행 명령으로 제시하지 않는다.
 
 ## 빌드·테스트 명령
-- 프런트엔드 설치/빌드: `[TBD: 명령]`
-- 백엔드 설치/실행: `[TBD: 명령]`
-- 테스트: `[TBD: 명령]`
-- 정적 분석/포맷: `[TBD: 명령]`
+- 프런트엔드 설치/빌드: `cd frontend && npm install && npm run build`
+- 백엔드 설치/실행: `cd backend && uvicorn app.main:app --reload`
+- 테스트: `pytest`
+- 정적 분석/포맷: `ruff check . && ruff format --check .` (프런트: `cd frontend && npm run lint`)
