@@ -26,6 +26,7 @@
 ## 작업 유형별 참고
 - 새 기능: `.agents/skills/create-feature/SKILL.md`를 따른다.
 - 구조·패턴·네이밍 판단: `docs/architecture.md`를 읽는다.
+- UI·화면 스타일 판단: `docs/design-system.md`를 읽는다.
 - 작업 순서·브랜치·완료 판단: `docs/methodology.md`를 읽는다.
 - 산출물 작성: 관련 `templates/*.md`만 읽고 복사해 작성한다.
 - 단순 수정은 관련 규칙만 확인하고 불필요한 문서를 모두 읽지 않는다.
